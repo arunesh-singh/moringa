@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap') layer(base);
+
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+   margin-inline: auto;
+   padding-inline: 2rem;
+
+   @media (width >=--theme(--breakpoint-sm)) {
+      max-width: none;
+   }
+
+   @media (width >=1400px) {
+      max-width: 1400px;
+   }
+}
+
+@theme {
+   --color-border: hsl(var(--border));
+   --color-input: hsl(var(--input));
+   --color-ring: hsl(var(--ring));
+   --color-background: hsl(var(--background));
+   --color-foreground: hsl(var(--foreground));
+
+   --color-primary: hsl(var(--primary));
+   --color-primary-foreground: hsl(var(--primary-foreground));
+
+   --color-secondary: hsl(var(--secondary));
+   --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+   --color-destructive: hsl(var(--destructive));
+   --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+   --color-muted: hsl(var(--muted));
+   --color-muted-foreground: hsl(var(--muted-foreground));
+
+   --color-accent: hsl(var(--accent));
+   --color-accent-foreground: hsl(var(--accent-foreground));
+
+   --color-popover: hsl(var(--popover));
+   --color-popover-foreground: hsl(var(--popover-foreground));
+
+   --color-card: hsl(var(--card));
+   --color-card-foreground: hsl(var(--card-foreground));
+
+   --color-chart-1: hsl(var(--chart-1));
+   --color-chart-2: hsl(var(--chart-2));
+   --color-chart-3: hsl(var(--chart-3));
+   --color-chart-4: hsl(var(--chart-4));
+   --color-chart-5: hsl(var(--chart-5));
+
+   --color-moringa-primary: #4CAF50;
+   --color-moringa-dark: #2E7D32;
+   --color-moringa-light: #8BC34A;
+   --color-moringa-accent: #43aa46;
+   --color-moringa-bg-light: #FCF9F2;
+   --color-moringa-bg-dark: #141e15;
+   --color-moringa-text-light: #111811;
+   --color-moringa-text-dark: #fdfdfd;
+   --color-moringa-surface: #f9fbf9;
+   --color-moringa-border: #eaf1ea;
+
+   --radius-xl: `calc(var(--radius) + 4px) `;
+   --radius-lg: var(--radius);
+   --radius-md: calc(var(--radius) - 2px);
+   --radius-sm: calc(var(--radius) - 4px);
+
+   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif,
+      'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+      'Noto Color Emoji';
+   --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria,
+      'Times New Roman', Times, serif;
+
+   --animate-accordion-down: accordion-down 0.2s ease-out;
+   --animate-accordion-up: accordion-up 0.2s ease-out;
+   --animate-scale-up: scale-up 0.3s ease-in-out;
+   --animate-fade-in: fade-in 0.5s ease-in;
+
+   @keyframes accordion-down {
+      from {
+         height: 0;
+      }
+
+      to {
+         height: var(--radix-accordion-content-height);
+      }
+   }
+
+   @keyframes accordion-up {
+      from {
+         height: var(--radix-accordion-content-height);
+      }
+
+      to {
+         height: 0;
+      }
+   }
+
+   @keyframes scale-up {
+      0% {
+         transform: scale(1);
+      }
+
+      100% {
+         transform: scale(1.05);
+      }
+   }
+
+   @keyframes fade-in {
+      0% {
+         opacity: 0;
+      }
+
+      100% {
+         opacity: 1;
+      }
+   }
+}
+
+@theme inline {
+   @keyframes accordion-collapse {
+      from {
+         height: var(--accordion-panel-height, auto);
+      }
+
+      to {
+         height: 0;
+      }
+   }
+
+   @keyframes accordion-expand {
+      from {
+         height: 0;
+      }
+
+      to {
+         height: var(--accordion-panel-height, auto);
+      }
+   }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+
+   *,
+   ::after,
+   ::before,
+   ::backdrop,
+   ::file-selector-button {
+      border-color: var(--color-gray-200, currentcolor);
+   }
+}
+
+@utility step {
+   counter-increment: step;
+
+   &:before {
+      @apply bg-muted border-background absolute inline-flex h-9 w-9 items-center justify-center rounded-full border-4 text-center -indent-px font-mono text-base font-medium;
+      @apply ml-[-50px] mt-[-4px];
+      content: counter(step);
+   }
+}
+
+@utility hero-gradient {
+   /* Hero gradient overlay utility */
+   background: linear-gradient(to bottom,
+         rgba(0, 0, 0, 0.6) 0%,
+         rgba(0, 0, 0, 0.4) 50%,
+         rgba(0, 0, 0, 0.6) 100%);
+}
+
+@utility luxury-gradient {
+   /* Luxury gradient overlay for images */
+   background: linear-gradient(135deg,
+         rgba(212, 17, 56, 0.1) 0%,
+         rgba(161, 126, 95, 0.1) 100%);
+}
+
+@utility dark-overlay {
+   /* Dark overlay for hero sections */
+   background: rgba(34, 16, 20, 0.7);
+}
+
+@utility opacity-bg {
+   /* Opacity background pattern */
+   background: rgba(248, 246, 246, 0.95);
+}
+
+@utility opacity-bg-dark {
+   background: rgba(34, 16, 20, 0.95);
+}
+
+@utility bg-gradient-radial {
+   background-image: radial-gradient(var(--tw-gradient-stops));
+}
+
+
+@layer base {
+   :root {
+      --background: 40 67% 98%;
+      --foreground: 0 0% 3.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 0 0% 3.9%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 0 0% 3.9%;
+      --primary: 122 39% 49%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 0 0% 96.1%;
+      --secondary-foreground: 0 0% 9%;
+      --muted: 0 0% 96.1%;
+      --muted-foreground: 0 0% 45.1%;
+      --accent: 30 29% 51%;
+      --accent-foreground: 0 0% 9%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 0 0% 89.8%;
+      --input: 0 0% 89.8%;
+      --ring: 348 85% 47%;
+      --radius: 0.5rem;
+      --chart-1: 12 76% 61%;
+      --chart-2: 173 58% 39%;
+      --chart-3: 197 37% 24%;
+      --chart-4: 43 74% 66%;
+      --chart-5: 27 87% 67%;
+
+      /* Moringa theme colors */
+      --moringa-primary: #4CAF50;
+      --moringa-dark: #2E7D32;
+      --moringa-light: #8BC34A;
+      --moringa-accent: #43aa46;
+      --moringa-bg-light: #FCF9F2;
+      --moringa-bg-dark: #141e15;
+      --moringa-text-light: #111811;
+      --moringa-text-dark: #fdfdfd;
+   }
+
+   .dark {
+      --background: 0 0% 3.9%;
+      --foreground: 0 0% 98%;
+      --card: 0 0% 3.9%;
+      --card-foreground: 0 0% 98%;
+      --popover: 0 0% 3.9%;
+      --popover-foreground: 0 0% 98%;
+      --primary: 122 39% 49%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 0 0% 14.9%;
+      --secondary-foreground: 0 0% 98%;
+      --muted: 0 0% 14.9%;
+      --muted-foreground: 0 0% 63.9%;
+      --accent: 30 29% 51%;
+      --accent-foreground: 0 0% 98%;
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 0 0% 14.9%;
+      --input: 0 0% 14.9%;
+      --ring: 122 39% 49%;
+      --chart-1: 220 70% 50%;
+      --chart-2: 160 60% 45%;
+      --chart-3: 30 80% 55%;
+      --chart-4: 280 65% 60%;
+      --chart-5: 340 75% 55%;
+   }
+
+   .theme {
+      --animate-accordion-collapse: accordion-collapse var(--tw-duration, 200ms) ease-out;
+      --animate-accordion-expand: accordion-expand var(--tw-duration, 200ms) ease-out;
+   }
+}
+
+@layer base {
+   * {
+      @apply border-border;
+   }
+
+   body {
+      @apply bg-background text-foreground;
+      font-feature-settings:
+         'rlig' 1,
+         'calt' 1;
+   }
+}
+
+@layer utilities {
+   @media (max-width: 640px) {
+      .container {
+         @apply px-4;
+      }
+   }
+
+   .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+   }
+
+   .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+   }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+   height: auto;
+}
+
+.lenis.lenis-smooth {
+   scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+   overflow: hidden;
+}
